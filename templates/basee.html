@@ -42,31 +42,15 @@
             clip-path: inset(20% 0 15% 0);
         }
 
-        .nav-btn {
-            width: 60px;
-            height: 60px;
-            background-color: #ffffff;
-            border: none;
-            border-radius: 6px;
-            color: #000000;
-            font-size: 18px;
-            font-weight: bold;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 10;
-            user-select: none;
-        }
+        
 
         .swiper-button-prev {
             left: 10px;
+            margin-top: -10%;
         }
 
         .swiper-button-next {
+            margin-top: -10%;
             right: 10px;
         }
     </style>
@@ -119,16 +103,16 @@
     </div>
     
     
-    <div class="overflow-hidden bg-white py-8 px-4">
-        <div class="swiper-container max-w-7xl mx-auto relative">
+    <div class="overflow-hidden bg-white">
+        <div class="swiper-container mx-auto relative">
             <div class="swiper-wrapper">
                 {% for product in products %}
-                <div class="swiper-slide w-64">
-                    <div class="bg-gray-100 rounded-lg p-4 text-center">
-                        <h3>{{ product.name }}</h3>
+                <div class="swiper-slide">
+                    <div class="bg-gray-100 rounded-lg p-4 text-center relative min-h-[320px] flex flex-col justify-between">
+                        <h3 class="text-lg font-semibold">{{ product.name }}</h3>
                         <img src="{{ product.picture.url }}" alt="{{ product.name }}" class="w-full h-40 object-cover rounded-lg my-2">
-                        <p>Price: ${{ product.price }}</p>
-                        <button class="bg-orange-500 text-white font-bold text-sm px-6 py-3 rounded-lg uppercase w-full">
+                        <p class="text-sm font-medium">Price: ${{ product.price }}</p>
+                        <button class="bg-orange-500 text-white font-bold text-sm px-6 py-3 rounded-lg uppercase w-full mt-auto">
                             Buy Now
                         </button>
                     </div>
@@ -137,66 +121,59 @@
                 <p class="text-center text-gray-600">No recent products added.</p>
                 {% endfor %}
             </div>
-            
+        
             <!-- Navigation Buttons -->
-            <button style="border-radius: 10px; padding: 30px;" class="swiper-button-prev absolute left-0 top-1/2 transform -translate-y-1/2 bg-gray-900 text-white p-2 z-10">
-                
-            </button>
-            <button style="border-radius: 10px; padding: 30px;" class="swiper-button-next absolute right-0 top-1/2 transform -translate-y-1/2 bg-gray-900 text-white p-2  z-10">
-                
-            </button>
+            <button class="swiper-button-next absolute right-0 transform bg-gray-900 text-white p-4 rounded-full"></button>
+            <button class="swiper-button-prev absolute left-0 top-1/2 transform -translate-y-1/2 bg-gray-900 text-white p-4 rounded-full z-10"></button>
         </div>
+        
+    
         <!-- Swiper JS -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        var swiper = new Swiper(".swiper-container", {
-           
-            spaceBetween: 20,
-            navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-            },
-            breakpoints: {
-                640: { slidesPerView: 1 },
-                768: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 }
-            },
-            on: {
-                init: function () {
-                    updateNavButtons(this);
-                },
-                slideChange: function () {
-                    updateNavButtons(this);
+        <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                var swiper = new Swiper(".swiper-container", {
+                    spaceBetween: 0,
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev",
+                    },
+                    breakpoints: {
+                        640: { slidesPerView: 1 },
+                        768: { slidesPerView: 2 },
+                        1024: { slidesPerView: 3 }
+                    },
+                    on: {
+                        init: function () { updateNavButtons(this); },
+                        slideChange: function () { updateNavButtons(this); }
+                    }
+                });
+    
+                function updateNavButtons(swiper) {
+                    const prevButton = document.querySelector(".swiper-button-prev");
+                    const nextButton = document.querySelector(".swiper-button-next");
+    
+                    if (swiper.isBeginning) {
+                        prevButton.classList.add("opacity-50", "cursor-not-allowed");
+                        prevButton.disabled = true;
+                    } else {
+                        prevButton.classList.remove("opacity-50", "cursor-not-allowed");
+                        prevButton.disabled = false;
+                    }
+    
+                    if (swiper.isEnd) {
+                        nextButton.classList.add("opacity-50", "cursor-not-allowed");
+                        nextButton.disabled = true;
+                    } else {
+                        nextButton.classList.remove("opacity-50", "cursor-not-allowed");
+                        nextButton.disabled = false;
+                    }
                 }
-            }
-        });
-
-        function updateNavButtons(swiper) {
-            const prevButton = document.querySelector(".swiper-button-prev");
-            const nextButton = document.querySelector(".swiper-button-next");
-
-            if (swiper.isBeginning) {
-                prevButton.classList.add("opacity-50", "cursor-not-allowed");
-                prevButton.disabled = true;
-            } else {
-                prevButton.classList.remove("opacity-50", "cursor-not-allowed");
-                prevButton.disabled = false;
-            }
-
-            if (swiper.isEnd) {
-                nextButton.classList.add("opacity-50", "cursor-not-allowed");
-                nextButton.disabled = true;
-            } else {
-                nextButton.classList.remove("opacity-50", "cursor-not-allowed");
-                nextButton.disabled = false;
-            }
-        }
-    });
-</script>
-
+            });
+        </script>
     </div>
+    
+    
  
 
     <style>
